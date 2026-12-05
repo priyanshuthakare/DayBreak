@@ -29,7 +29,7 @@ $env:CLERK_ALLOWED_ORIGINS = 'http://localhost:8000'
 python -m uvicorn app:app --reload
 ```
 
-Open http://localhost:8000 and enter the workspace. The application reads process environment variables and does not load an environment file. Local development defaults to `data/daybreak.sqlite3`; set `DATABASE_URL` explicitly to use another SQLite file or PostgreSQL database. The SQLite file is ignored by Git.
+Keep the terminal running while you use the app at http://localhost:8000. Press `Ctrl+C` in that terminal to stop the local server. The application reads process environment variables and does not load an environment file. Local development defaults to `data/daybreak.sqlite3`; set `DATABASE_URL` explicitly to use another SQLite file or PostgreSQL database. The SQLite file is ignored by Git.
 
 Clerk's publishable key is intentionally served to the browser; no Clerk secret key is needed by this integration. The server verifies the session token signature using the configured instance's JWKS endpoint, validates its issuer, lifetime, session and authorized origin, and derives the user and active organization from signed claims. Requests must also match the workspace selected in the interface. Set `CLERK_PUBLISHABLE_KEY` and `CLERK_ISSUER_URL` to the same instance. Tokens without an allowed `azp` claim are rejected.
 
